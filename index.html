@@ -76,6 +76,11 @@
   .log .r em { font-style:normal; font-size:14px; color:var(--mute); }
   .log .r i { font-style:normal; font-size:11px; color:var(--teal); white-space:nowrap; }
   @media (max-width:340px) { .log .r b { letter-spacing:.5px; font-size:14px; min-width:0; } .log .r { gap:6px; } .log .r i { font-size:10px; } .top { letter-spacing:1px; } .top b { letter-spacing:4px; } .hmeta { gap:6px; white-space:nowrap; } .clock { margin-right:0; } }   /* 320 px phones: long first words and the 'H' hard marker must not overflow or wrap */
+  .log .eg { text-align:center; color:var(--mute); }
+  .log .eg span { font-size:11px; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .log .eg { display:flex; flex-wrap:wrap; justify-content:center; }
+  .log .eg span { flex:0 0 100%; }
+  .log .eg b { flex:0 0 50%; font-size:17px; letter-spacing:1.5px; padding:4px 0; opacity:.75; }
   .log .empty { text-align:center; color:var(--mute); padding:22px 0; }
   .kb div { display:flex; gap:4px; justify-content:center; margin-bottom:5px; }
   .kb button { font:inherit; flex:1 1 0; max-width:38px; height:42px; border:1px solid var(--line); border-radius:6px; font-size:16px; font-weight:bold; background:#24124a; color:var(--ink); padding:0; cursor:pointer; touch-action:manipulation; }
@@ -127,7 +132,7 @@
     <div class="tagline">One plate. One minute.</div>
     <div class="bigtxt" style="margin-top:28px">Find the shortest<br>and longest word</div>
     <div class="plate hidden">? ? ? ? ? ?<small>revealed when you start</small></div>
-    <div class="center" style="font-size:26px;font-weight:bold;margin-top:18px">You have 1 minute</div>
+    <div class="center" style="font-size:26px;font-weight:bold;margin-top:18px">You have 1 minute!</div>
     <div class="tiny" id="preview"></div>
     <div class="grow"></div>
     <button class="btn" id="start" disabled>Loading words…</button>
@@ -288,9 +293,9 @@ function renderTyped(el, text, plate) {
   [...text].forEach((c, i) => { if (p < plate.length && c === plate[p]) { pos.push(i); p++; } });
   [...text].forEach((c, i) => { const s = document.createElement('span'); s.textContent = c; if (pos.includes(i)) s.className = 'm'; el.appendChild(s); });
 }
-function logHTML(words, tags) {
+function logHTML(words, tags, examples) {
   let h = '<h6>YOUR GUESSES' + (words.length ? ' · ' + words.length : '') + '</h6>';
-  if (!words.length) return h + '<div class="empty">Your guesses will<br>show up here</div>';
+  if (!words.length) return h + '<div class="empty">Your guesses will<br>show up here</div>' + (examples ? '<div class="eg"><span>For example</span>' + examples.map(w => '<b>' + w + '</b>').join('') + '</div>' : '');
   for (let i = words.length - 1; i >= 0; i--) h += `<div class="r"><b>${words[i]}</b><em>${words[i].length}</em>` + (tags[i] ? `<i>${tags[i]}</i>` : '') + '</div>';
   return h;
 }
@@ -437,7 +442,7 @@ function hardness() {   // how tomorrow's plate style compares with today's: Mon
 }
 
 // ---------- practice round (plate ST5 V96, no clock, a few real words) ----------
-const P_PLATE = ['S', 'T', 'V'], P_ACC = new Set(['STAVE', 'STOVE', 'STARVE', 'STRIVE', 'STEVEDORE', 'STEVEDORES']);
+const P_PLATE = ['S', 'T', 'V'], P_ACC = new Set(['STAVE', 'STOVE', 'STARVE', 'STRIVE', 'STEVEDORE', 'STEVEDORES', 'FESTIVE', 'POSITIVE']), P_EG = ['STAVE', 'STRIVE', 'FESTIVE', 'POSITIVE'];
 let ps = { typed: '', words: [], shortest: null, longest: null };
 function pvalidate(w) {
   if (w.length < 3) return 'Too short';
@@ -455,7 +460,7 @@ function prender() {
     !done ? 'Nice! Now go long: try <em>STEVEDORE</em>.' : "That's the game: your shortest and longest word. Each day has a <em>shotgun</em> mark to beat. Ready?";
   $('pdone').textContent = done ? "Back to today's plate" : 'Skip practice'; $('pdone').className = done ? 'btn small' : 'btn ghost small';
   const tags = ps.words.map(w => [w === ps.shortest ? 'shortest' : '', w === ps.longest ? 'longest' : ''].filter(Boolean).join(' + '));
-  $('plog').innerHTML = logHTML(ps.words, tags);
+  $('plog').innerHTML = logHTML(ps.words, tags, P_EG);
 }
 function pkey(k) {
   if (screen !== 'practice') return;
