@@ -77,10 +77,11 @@
   .log .r i { font-style:normal; font-size:11px; color:var(--teal); white-space:nowrap; }
   @media (max-width:340px) { .log .r b { letter-spacing:.5px; font-size:14px; min-width:0; } .log .r { gap:6px; } .log .r i { font-size:10px; } .top { letter-spacing:1px; } .top b { letter-spacing:4px; } .hmeta { gap:6px; white-space:nowrap; } .clock { margin-right:0; } }   /* 320 px phones: long first words and the 'H' hard marker must not overflow or wrap */
   .log .eg { text-align:center; color:var(--mute); }
-  .log .eg span { font-size:11px; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .log .eg > span { font-size:11px; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
   .log .eg { display:flex; flex-wrap:wrap; justify-content:center; }
-  .log .eg span { flex:0 0 100%; }
-  .log .eg b { flex:0 0 50%; font-size:17px; letter-spacing:1.5px; padding:4px 0; opacity:.75; }
+  .log .eg > span { flex:0 0 100%; }
+  .log .eg b u { color:#f4efff; text-decoration:underline; text-decoration-color:rgba(244,239,255,.8); text-decoration-thickness:2px; text-underline-offset:4px; }
+  .log .eg b { flex:0 0 50%; font-size:17px; letter-spacing:1.5px; padding:4px 0; color:#b4a4da; }
   .log .empty { text-align:center; color:var(--mute); padding:22px 0; }
   .kb div { display:flex; gap:4px; justify-content:center; margin-bottom:5px; }
   .kb button { font:inherit; flex:1 1 0; max-width:38px; height:42px; border:1px solid var(--line); border-radius:6px; font-size:16px; font-weight:bold; background:#24124a; color:var(--ink); padding:0; cursor:pointer; touch-action:manipulation; }
@@ -295,7 +296,7 @@ function renderTyped(el, text, plate) {
 }
 function logHTML(words, tags, examples) {
   let h = '<h6>YOUR GUESSES' + (words.length ? ' · ' + words.length : '') + '</h6>';
-  if (!words.length) return h + '<div class="empty">Your guesses will<br>show up here</div>' + (examples ? '<div class="eg"><span>For example</span>' + examples.map(w => '<b>' + w + '</b>').join('') + '</div>' : '');
+  if (!words.length) return h + '<div class="empty">Your guesses will<br>show up here</div>' + (examples ? '<div class="eg"><span>For example</span>' + examples.map(w => { let p = 0; return '<b>' + [...w].map(c => p < P_PLATE.length && c === P_PLATE[p] && ++p ? '<u>' + c + '</u>' : c).join('') + '</b>'; }).join('') + '</div>' : '');
   for (let i = words.length - 1; i >= 0; i--) h += `<div class="r"><b>${words[i]}</b><em>${words[i].length}</em>` + (tags[i] ? `<i>${tags[i]}</i>` : '') + '</div>';
   return h;
 }
