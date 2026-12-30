@@ -1,7 +1,7 @@
 {
   "name": "Tailg8",
   "short_name": "Tailg8",
-  "description": "The daily licence plate word game: find the shortest and longest word.",
+  "description": "One plate. One minute. The daily licence plate word game: find the shortest and longest word.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
