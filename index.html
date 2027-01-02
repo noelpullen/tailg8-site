@@ -48,6 +48,7 @@
   .aday b { font-size:16px; } .aday small { display:block; color:var(--mute); font-size:12px; margin-top:1px; } .aday .st { font-size:12px; color:var(--mute); text-align:right; }
   .aday.done { border-color:#3b6b5c; } .aday.done small { color:var(--teal); } .aday.today { border-color:var(--gold); } .aday.today small, .aday.today .st { color:var(--gold); }
   .tagline { text-align:left; margin:0 2px; font-size:14px; letter-spacing:.5px; color:var(--mute); }
+  .pbanner { margin:4px 0 2px; padding:7px 10px; text-align:center; font-size:13px; letter-spacing:.5px; color:var(--gold); border:1px dashed var(--gold); border-radius:10px; }
   .top b { font-size:22px; letter-spacing:6px; color:var(--pink); text-shadow:0 0 12px var(--pink); }
   .clock { display:inline-block; font-size:18px; font-weight:bold; color:var(--ink); letter-spacing:1px; }
   /* last 10 seconds: red PLUS shape cues (underline, taller bar) and motion (pulse, blinking end), so it never relies on colour alone */
@@ -187,13 +188,14 @@
   <!-- PRACTICE -->
   <div class="screen" id="s-practice">
     <div class="top"><b>Practice</b><span>no clock</span></div>
+    <div class="pbanner">Practice round: this isn't today's plate</div>
     <div class="plate"><span class="hl">S</span><span class="hl">T</span>5 <span class="hl">V</span>96</div>
     <div class="road" style="margin-top:18px"><div class="fill" id="pFill"></div><div class="flag" style="left:100%"></div><span class="car" id="pCar">🚗</span></div>
     <div class="pinstr" id="pinstr"></div>
     <div class="typed" id="ptyped"></div>
     <div class="log" id="plog"></div>
     <div class="kb" id="pkb"></div>
-    <button class="btn ghost small" id="pdone">Skip practice</button>
+    <button class="btn ghost small" id="pdone">Skip practice. I'm ready!</button>
   </div>
 
   <!-- PLAY -->
@@ -505,7 +507,7 @@ function prender() {
   $('pFill').style.width = at + '%'; $('pCar').style.left = at + '%';
   $('pinstr').innerHTML = !ps.words.length ? 'Make a word with <em>S, T, V</em> in that order. Try <em>STAVE</em>.' :
     !done ? 'Nice! Now go long: try <em>STEVEDORE</em>.' : "That's the game: your shortest and longest word. Each day has a <em>shotgun</em> mark to beat. Ready?";
-  $('pdone').textContent = done ? "Back to today's plate" : 'Skip practice'; $('pdone').className = done ? 'btn small' : 'btn ghost small';
+  $('pdone').textContent = done ? "Back to today's plate" : 'Skip practice. I\'m ready!'; $('pdone').className = done ? 'btn small' : 'btn ghost small';
   const tags = ps.words.map(w => [w === ps.shortest ? 'shortest' : '', w === ps.longest ? 'longest' : ''].filter(Boolean).join(' + '));
   $('plog').innerHTML = logHTML(ps.words, tags, P_EG);
 }
