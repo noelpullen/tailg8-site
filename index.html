@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Tailg8: One plate. One minute.</title>
+<title>Tailg8: A word game for road trippers.</title>
 <style>
   /* colour jobs: GOLD = shotgun (zone, ✓, lit light, edge glow); TEAL = progress / records; PINK = things you tap + the brand; RED = time running out; WHITE = the plate and what you typed */
   :root { --bg:#150a2b; --ink:#f6e9ff; --pink:#ff4fd8; --teal:#35f2c8; --gold:#ffe14a; --red:#ff4d6d; --panel:#1f1040; --line:#7a4fc8; --mute:#c3a8e8; }
@@ -66,7 +66,7 @@
   .cbar.red u { background:var(--red); }
   /* licence plate: drawn at 200x100 and scaled with zoom (big on the start and practice screens, normal on play). Each day wears a different province/state look (LOOKS below) */
   .plate { margin:6px auto 8px; width:200px; zoom:1.2; }
-  #practicePlate { margin-top:12.3px; }   /* about 8px lower on screen than the default (the plate is zoomed 1.2) */
+  #practicePlate { margin-top:16.5px; }   /* about 8px lower on screen than the default (the plate is zoomed 1.2) */
   .plate.play { zoom:1.32; margin:7px auto 6px; }
   .pl { position:relative; width:200px; aspect-ratio:2/1; border-radius:9px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 5px 14px rgba(0,0,0,.5), inset 0 0 0 2px rgba(0,0,0,.12); font-weight:bold; overflow:hidden; }
   .pl .cap { position:absolute; top:10px; left:0; right:0; text-align:center; font-size:10px; letter-spacing:2px; text-transform:uppercase; }
@@ -177,7 +177,7 @@
   <!-- READY -->
   <div class="screen on" id="s-ready">
     <div class="top"><b>Tailg8</b><span class="r"><span id="readyDay"></span><button class="gear" aria-label="Settings" data-gear><svg viewBox="0 0 24 24"><use href="#gear"/></svg></button></span></div>
-    <div class="tagline">One plate. One minute.</div>
+    <div class="tagline">A word game for road trippers.</div>
     <div class="bigtxt" style="margin-top:28px">Find the shortest<br>and longest word</div>
     <div class="plate" id="readyPlate"></div>
     <div class="center" style="font-size:26px;font-weight:bold;margin-top:18px;color:var(--gold)">You'll have 1 minute!</div>
@@ -549,7 +549,7 @@ function pkey(k) {
   else if (/^[A-Z]$/.test(k) && ps.typed.length < 14) ps.typed += k;
   prender();
 }
-function startPractice() { ps = { typed: '', words: [], shortest: null, longest: null }; show('practice'); renderPlate($('practicePlate'), LOOKS[0], 'ST5 V96', [0, 1, 4], { badge: false }); prender(); }
+function startPractice() { ps = { typed: '', words: [], shortest: null, longest: null }; show('practice'); renderPlate($('practicePlate'), LOOKS[Math.floor(Math.random() * LOOKS.length)], 'ST5 V96', [0, 1, 4], { badge: false }); prender(); }
 
 // ---------- wiring ----------
 const KB = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
